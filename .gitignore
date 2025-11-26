@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# MATLAB
+*.asv
+*.m~
+
+# Figure files
+figs/
+*.pdf
+*.png
+*.jpg
+*.fig
+
+

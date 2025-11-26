@@ -15,7 +15,7 @@ cases.linear_additive = struct(...
 
 % Nonlinear case with both additive and multiplicative noise (B≠0)
 cases.nonlinear_both_noises = struct(...
-    'f', -1.5, ...
+    'f', 1, ...
     'a', 2, ...
     'c', 1, ...
     'b', 0, ...
@@ -27,7 +27,7 @@ cases.nonlinear_both_noises = struct(...
 
 % Nonlinear case with additive noise only (B=0)
 cases.nonlinear_additive = struct(...
-    'f', -1.5, ...
+    'f', 1, ...
     'a', 2, ...
     'c', 1, ...
     'b', 0, ...
@@ -113,7 +113,7 @@ end
 % %%--- Plotting ---%%
 
 fg = figure(1); clf;
-fg.Position = [281 716 900 200];
+fg.Position = [281 716 900 165];
 tl = tiledlayout(1,5,'TileSpacing','tight');
 
 % time series of u(t)
@@ -121,6 +121,7 @@ ax1 = nexttile(tl, [1,3]);
 plot(t,u);
 xlabel('$t$', 'Interpreter', 'latex', 'FontSize', 14);
 ylabel('$u(t)$', 'Interpreter', 'latex', 'FontSize', 14);
+title('Zonal Flow', 'FontWeight','normal', 'FontSize', 14);      
 xlim([0 100])
 
 % Empirical vs Analytical PDF
@@ -129,11 +130,11 @@ sparse_factor = 1;
 u_var = var(u);
 ux = linspace(-20*sqrt(u_var), 20*sqrt(u_var), 2^12);
 [p_u,p_ux] = hpdf(u(1:sparse_factor:end), ux);
-semilogy(p_ux, p_u, 'LineWidth', 1.2, 'DisplayName', 'Empirical');
+semilogy(p_ux, p_u, 'DisplayName', 'Empirical');
 hold on;
-semilogy(ux, pi_u(ux), 'DisplayName', 'Analytical');
+semilogy(ux, pi_u(ux), 'DisplayName', 'Analytical', 'LineWidth', 1);
 xlabel('$u$', 'Interpreter', 'latex', 'FontSize', 14);
-title('stationary PDF', 'FontWeight','normal', 'FontSize', 12);
+title('Zonal PDF', 'FontWeight','normal', 'FontSize', 14);
 lgd = legend('Location', 'northwest', 'Box', 'off', 'FontSize', 8);
 lgd.IconColumnWidth = 10;
 % lgd.Position = [0.6075 0.7166 0.0709 0.1578];
@@ -146,16 +147,16 @@ if c ~= 0 % assume linear
     ax3 = nexttile();
     fplot(@(x) potential(x),[-5 5]);
     ylim([-5 15]);
-    title('potential', 'FontWeight','normal', 'FontSize', 12);
+    title('Potential', 'FontWeight','normal', 'FontSize', 12);
     xlabel('$u$', 'Interpreter', 'latex', 'FontSize', 14);
 end
 
-% Title based on case
-if c ~= 0 % nonlinear case
-    title(tl, sprintf('$a=%.0f, f=%.1f$', a, f),'Interpreter', 'latex', 'FontWeight','normal', 'FontSize', 14);
-else
-    title(tl, ' ','Interpreter', 'latex', 'FontWeight','normal', 'FontSize', 14); % add blank to make it consistent heigh as in the other case
-end
+% % Title based on case
+% if c ~= 0 % nonlinear case
+%     title(tl, sprintf('$a=%.0f, f=%.1f$', a, f),'Interpreter', 'latex', 'FontWeight','normal', 'FontSize', 14);
+% else
+%     title(tl, ' ','Interpreter', 'latex', 'FontWeight','normal', 'FontSize', 14); % add blank to make it consistent heigh as in the other case
+% end
 
 % Generate filename based on case parameters
 if A ~=0 || B ~= 0
@@ -168,4 +169,5 @@ end
 filename = fullfile(folder, [fname, '.pdf']);
 
 % Export figure
-exportgraphics(gcf, filename, 'Resolution', 300);
+set(gcf,'color','w');
+export_fig(filename, '-q101','-p.01','-m4','-pdf');
