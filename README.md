@@ -2,6 +2,8 @@
 
 This repository contains MATLAB code for simulating and analyzing passive tracer transport in zonal flows, as described in the associated research paper. The code implements both linear and nonlinear models for tracer dynamics with stochastic forcing.
 
+For details please see the preprint: https://arxiv.org/abs/2505.21688
+
 ## Overview
 
 The codebase simulates passive tracer transport in zonal flows with:
